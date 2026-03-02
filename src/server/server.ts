@@ -433,13 +433,7 @@ export async function startServer(
     const lineSuffix = lineNumber !== null ? `:${lineNumber}` : '';
     const fileUri = `${resolvedEditor.protocol}://file${encodeURI(resolvedPath)}${lineSuffix}`;
 
-    try {
-      await open(fileUri);
-      res.json({ success: true });
-    } catch (error) {
-      console.error('Failed to open file in editor:', error);
-      res.status(500).json({ error: 'Failed to open file in editor' });
-    }
+    res.json({ protocolUrl: fileUri });
   });
 
   // Function to output comments when server shuts down

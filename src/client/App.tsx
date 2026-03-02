@@ -685,6 +685,17 @@ function App() {
             message = (payload as { error: string }).error;
           }
           console.error('Failed to open file in editor:', message);
+          return;
+        }
+
+        const data: unknown = await response.json().catch(() => null);
+        if (
+          data &&
+          typeof data === 'object' &&
+          'protocolUrl' in data &&
+          typeof (data as { protocolUrl?: unknown }).protocolUrl === 'string'
+        ) {
+          window.location.href = (data as { protocolUrl: string }).protocolUrl;
         }
       } catch (error) {
         console.error('Failed to open file in editor:', error);
